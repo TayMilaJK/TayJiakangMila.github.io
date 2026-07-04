@@ -30,6 +30,11 @@
   }
 }
 
+html[lang="zh-Hans"] {
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-serif: "Fraunces", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+}
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
