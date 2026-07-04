@@ -3,330 +3,118 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Mila - Gallery</title>
-<!--
-Next Level CSS Template
-https://templatemo.com/tm-532-next-level
--->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600" />
+    <title>Mila Tay — Gallery</title>
+    <meta name="description" content="Photo gallery — moments from the outdoors, co-curricular activities, and school." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,600;0,700;1,500&display=swap" />
     <link rel="stylesheet" href="css/all.min.css" />
-    <link rel="stylesheet" href="css/bootstrap.min.css" />
-    <link rel="stylesheet" href="css/templatemo-style.css" />
-    <link rel="icon" href="img/picicon.png">
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="icon" href="img/icon3.jpeg" />
   </head>
+
   <body>
-    <div class="container-fluid">
-      <div class="row tm-brand-row">
-        <div class="col-lg-4 col-10">
-          <div class="tm-brand-container">
-            <div class="tm-brand-texts">
-              <h1 class="text-uppercase tm-brand-name">Moments</h1>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-8 col-2 tm-nav-col">
-          <div class="tm-nav">
-            <nav class="navbar navbar-expand-lg navbar-light tm-navbar">
-              <button
-                class="navbar-toggler"
-                type="button"
-                data-toggle="collapse"
-                data-target="#navbarNav"
-                aria-controls="navbarNav"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ml-auto mr-0">
-                  <li class="nav-item">
-                    <div class="tm-nav-link-highlight"></div>
-                    <a class="nav-link" href="index.html">Home</a>
-                  </li>
-                  <li class="nav-item">
-                    <div class="tm-nav-link-highlight"></div>
-                    <a class="nav-link" href="about.html"> Experience</a>
-                  </li>
-                  <li class="nav-item active">
-                    <div class="tm-nav-link-highlight"></div>
-                    <a class="nav-link" href="gallery.html">
-                      Gallery <span class="sr-only">(current)</span>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <div class="tm-nav-link-highlight"></div>
-                    <a class="nav-link" href="contact.html">Contact</a>
-                  </li>
-                </ul>
-              </div>
-            </nav>
-          </div>
-        </div>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">Mila Tay</a>
+        <nav class="site-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">Experience</a>
+          <a href="gallery.html" aria-current="page">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </nav>
       </div>
+    </header>
 
-      <div class="row tm-welcome-row">
-        <div class="col-12">
-          <div
-            class="tm-welcome-parallax tm-center-child"
-            data-parallax="scroll"
-            data-image-src="img/outdoor.jpg"
-          >
-            <div class="tm-bg-black-transparent tm-parallax-overlay">
-              <h2>Gallery</h2>
-              <p>My best moments</p>
-            </div>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="section-kicker">Gallery</p>
+          <h1>My best moments</h1>
+
+          <div class="filter-row" role="group" aria-label="Filter gallery">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="outdoors">Outdoors</button>
+            <button class="filter-btn" data-filter="cca">Co-curricular</button>
+            <button class="filter-btn" data-filter="school">School</button>
           </div>
-        </div>
-      </div>
 
-      <section class="row tm-pt-4">
-        <div class="col-12 tm-page-cols-container">
-          <div class="tm-page-col-left">
-            <ul class="tabs clearfix filters-button-group">
-              <li>
-                <a href="#" class="active" data-filter="*">
-                  <div class="tm-tab-icon"></div>
-                  All Types
-                </a>
-              </li>
-              <li>
-                <a href="#" class="" data-filter=".category-1">
-                  <div class="tm-tab-icon"></div>
-                  Outdoors
-                </a>
-              </li>
-              <li>
-                <a href="#" class="" data-filter=".category-2">
-                  <div class="tm-tab-icon"></div>
-                  Extra Cirriculum
-                </a>
-              </li>
-              <li>
-                <a href="#" class="" data-filter=".category-3">
-                  <div class="tm-tab-icon"></div>
-                  School
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div class="tm-page-col-right">
-            <div class="tm-gallery" id="tmGallery">
-              <div class="tm-gallery-item category-1">
-                <figure class="effect-bubba">
-                    <img
-                      src="img/outdoor.jpg"
-                      alt="Gallery item"
-                      class="img-fluid"
-                    />
-                    <figcaption>
-                      <h2><span>Singapore</span></h2>
-                      <p>Chek Jawa.</p>
-                      <a href="#">View more</a>
-                    </figcaption>
-                  </figure>
-                </div>
-                <div class="tm-gallery-item category-1">
-                  <figure class="effect-bubba">
-                      <img
-                        src="img/ShopeeTeam.jpg"
-                        alt="Gallery item"
-                        class="img-fluid"
-                      />
-                      <figcaption>
-                        <h2><span>Singapore</span></h2>
-                        <p>Shopee Team Bonding</p>
-                        <a href="#">View more</a>
-                      </figcaption>
-                    </figure>
-                  </div>
-              <div class="tm-gallery-item category-1">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/outdoor1.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>Taiwan <span></span></h2>
-                    <p>Yilan.</p>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="tm-gallery-item category-1">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/outdoor2.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>Taiwan <span></span></h2>
-                    <p>Yilan</p>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="tm-gallery-item category-2">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/cca1.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>CCA President<span></span></h2>
-                    <p>Gym Club</p>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="tm-gallery-item category-2">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/jxp1.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>JC <span>experience</span></h2>
-                    <p>JXP Program</p>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-
-              <div class="tm-gallery-item category-2">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/ug2.JPG"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>NPCC <span></span></h2>
-                    <p></p>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="tm-gallery-item category-2">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/volunteer1.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>Volunteering <span></span></h2>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="tm-gallery-item category-2">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/volunteer2.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>Volunteering <span></span></h2>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="tm-gallery-item category-3">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/volunteer3.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>Hamper <span>Packing</span></h2>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-              <div class="tm-gallery-item category-3">
-                <figure class="effect-bubba">
-                  <img
-                    src="img/sch1.jpg"
-                    alt="Gallery item"
-                    class="img-fluid"
-                  />
-                  <figcaption>
-                    <h2>Class <span> Vice-chairperson</span></h2>
-                    <a href="#">View more</a>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
+          <div class="gallery-grid" id="gallery">
+            <figure class="gallery-item" data-category="outdoors">
+              <img src="img/outdoor.jpg" alt="Chek Jawa, Singapore" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Singapore</strong><span>Chek Jawa</span></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="outdoors">
+              <img src="img/ShopeeTeam.jpg" alt="Shopee team bonding" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Singapore</strong><span>Shopee team bonding</span></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="outdoors">
+              <img src="img/outdoor1.jpg" alt="Yilan, Taiwan" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Taiwan</strong><span>Yilan</span></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="outdoors">
+              <img src="img/outdoor2.jpg" alt="Yilan, Taiwan" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Taiwan</strong><span>Yilan</span></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="cca">
+              <img src="img/cca1.jpg" alt="Gym Club, CCA president" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>CCA President</strong><span>Gym Club</span></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="cca">
+              <img src="img/jxp1.jpg" alt="JXP programme in junior college" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>JC experience</strong><span>JXP programme</span></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="cca">
+              <img src="img/ug2.JPG" alt="NPCC" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>NPCC</strong></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="cca">
+              <img src="img/volunteer1.jpg" alt="Volunteering" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Volunteering</strong></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="cca">
+              <img src="img/volunteer2.jpg" alt="Volunteering" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Volunteering</strong></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="school">
+              <img src="img/volunteer3.jpg" alt="Hamper packing" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Hamper packing</strong></figcaption>
+            </figure>
+            <figure class="gallery-item" data-category="school">
+              <img src="img/sch1.jpg" alt="Class vice-chairperson" loading="lazy" />
+              <figcaption class="gallery-caption"><strong>Class vice-chairperson</strong></figcaption>
+            </figure>
           </div>
         </div>
       </section>
+    </main>
 
-      <!-- Call to Action -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>For any queries, email me at <a href="mailto:taymila1@gmail.com">taymila1@gmail.com</a></p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/mila.tay.jk/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://github.com/taymila" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/tay-jiakang-mila-61a9bb146/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://medium.com/@taymila1" aria-label="Medium"><i class="fab fa-medium"></i></a>
+        </div>
+      </div>
+    </footer>
 
-      <!-- Page footer -->
-      <footer class="row tm-page-footer">
-        <p class="col-12 tm-copyright-text mb-0">
-          For any queries email me @ taymila1@gmail.com
-        </p>
-      </footer>
-    </div>
-
-    <script src="js/jquery.min.js"></script>
-    <script src="js/parallax.min.js"></script>
-    <script src="js/imagesloaded.pkgd.min.js"></script>
-    <script src="js/isotope.pkgd.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
     <script>
-      $(function() {
-        /* Isotope Gallery */
-
-        // init isotope
-        var $gallery = $(".tm-gallery").isotope({
-          itemSelector: ".tm-gallery-item",
-          layoutMode: "fitRows"
-        });
-        // layout Isotope after each image loads
-        $gallery.imagesLoaded().progress(function() {
-          $gallery.isotope("layout");
-        });
-
-        $(".filters-button-group").on("click", "a", function() {
-          var filterValue = $(this).attr("data-filter");
-          $gallery.isotope({ filter: filterValue });
-          console.log("Filter value: " + filterValue);
-        });
-
-        /* Tabs */
-        $(".tabgroup > div").hide();
-        $(".tabgroup > div:first-of-type").show();
-        $(".tabs a").click(function(e) {
-          e.preventDefault();
-          var $this = $(this),
-            tabgroup = "#" + $this.parents(".tabs").data("tabgroup"),
-            others = $this
-              .closest("li")
-              .siblings()
-              .children("a"),
-            target = $this.attr("href");
-          others.removeClass("active");
-          $this.addClass("active");
-
-          // Scroll to tab content (for mobile)
-          if ($(window).width() < 992) {
-            $("html, body").animate(
-              {
-                scrollTop: $("#tmGallery").offset().top
-              },
-              200
+      const buttons = document.querySelectorAll(".filter-btn");
+      const items = document.querySelectorAll(".gallery-item");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          items.forEach((item) => {
+            item.classList.toggle(
+              "hidden",
+              filter !== "all" && item.dataset.category !== filter
             );
-          }
+          });
         });
       });
     </script>
