@@ -179,6 +179,19 @@ p:last-child { margin-bottom: 0; }
   padding: 0.1rem 0 0.1rem 1.25rem;
 }
 
+.quote-attrib {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
 /* ---------- Header: a translucent material layer ----------
    Content scrolls underneath rather than being clipped by an
    opaque strip. The divider is a scroll edge effect, not a
