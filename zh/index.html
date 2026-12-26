@@ -7,12 +7,12 @@
     <meta name="description" content="Mila Tay（Tay Jiakang Mila）的个人网站。项目经理，新加坡国立大学信息系统专业毕业，从事数据分析、电商与科技相关工作。" />
     <link rel="alternate" hreflang="en" href="https://tayjiakangmila.com/index.html" />
     <link rel="alternate" hreflang="zh-Hans" href="https://tayjiakangmila.com/zh/index.html" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Serif+SC:wght@600;700&display=swap" />
-    <link rel="stylesheet" href="../css/all.min.css" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1520" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="../css/site.css" />
-    <link rel="icon" href="../img/icon3.jpeg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../img/web/icon-48.png" />
+    <link rel="apple-touch-icon" href="../img/web/icon-180.png" />
   </head>
 
   <body>
@@ -23,17 +23,15 @@
           <a href="index.html" aria-current="page">首页</a>
           <a href="about.html">经历</a>
           <a href="contact.html">联系</a>
-          <a href="../index.html" lang="en" title="Switch to English">EN</a>
+          <a class="lang" href="../index.html" lang="en" hreflang="en" title="Switch to English">EN</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="section-kicker">你好，我是</p>
-            <h1>Mila Tay</h1>
+      <section class="intro wrap">
+        <h1><span class="hello">你好，我是</span> Mila Tay</h1>
+        <div class="intro-text">
             <p class="tagline">
               项目经理，新加坡国立大学信息系统专业毕业。我的背景在数据分析、电子商务和政府科技领域。
             </p>
@@ -41,35 +39,38 @@
               <a class="btn btn-primary" href="../img/TayJiakangMila_resume.pdf">查看简历（英文）</a>
               <a class="btn btn-ghost" href="contact.html">联系我</a>
             </div>
-            <div class="chip-row">
-              <span class="chip">项目管理</span>
-              <span class="chip">SQL</span>
-              <span class="chip">Python</span>
-              <span class="chip">Google BigQuery</span>
-              <span class="chip">Tableau</span>
-              <span class="chip">Power BI</span>
-              <span class="chip">Jira</span>
-              <span class="chip">Figma</span>
-            </div>
-          </div>
-          <div class="hero-photo">
-            <img src="../img/IMG_0237.jpeg" alt="Mila Tay" />
-          </div>
         </div>
+        <img
+          class="photo"
+          src="../img/web/mila-lake-1200.jpg"
+          srcset="../img/web/mila-lake-1200.jpg 1200w, ../img/web/mila-lake-2240.jpg 2240w"
+          sizes="(max-width: 1200px) 100vw, 1120px"
+          width="2240"
+          height="1460"
+          fetchpriority="high"
+          alt="Mila Tay" />
+        <ul class="skills" role="list">
+            <li>项目管理</li>
+            <li>SQL</li>
+            <li>Python</li>
+            <li>Google BigQuery</li>
+            <li>Tableau</li>
+            <li>Power BI</li>
+            <li>Jira</li>
+            <li>Figma</li>
+        </ul>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <blockquote class="quote">
+      <section class="row wrap">
+        <p class="label" id="quote-by">亚里士多德</p>
+        <blockquote class="quote" aria-describedby="quote-by">
             “对于那些必须先学会才能去做的事，我们是在做中学会的。”
-            <span class="quote-attrib">亚里士多德</span>
-          </blockquote>
-        </div>
+        </blockquote>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <p class="section-kicker">关于我</p>
+      <section class="row wrap">
+        <p class="label">关于我</p>
+        <div class="content">
           <h2>我是怎么走到这里的</h2>
           <p>
             我在<strong>新加坡国立大学</strong>读信息系统，2025 年 6
@@ -88,14 +89,12 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <p class="section-kicker">精选作品</p>
+      <section class="row wrap">
+        <p class="label">精选作品</p>
+        <div class="content">
           <h2>项目与写作</h2>
-          <div class="card-grid">
-            <article class="card">
-              <img src="../img/jb.jpg" alt="新加坡职位空缺数据可视化图表" />
-              <div class="card-body">
+          <div class="work">
+            <article>
                 <h3>新加坡职位空缺数据可视化</h3>
                 <p class="muted">用 R Markdown 做的一个小型数据项目。</p>
                 <ul>
@@ -103,19 +102,15 @@
                   <li>使用 ggplot 生成图表</li>
                   <li><a href="../employment.html">阅读完整报告（英文）</a></li>
                 </ul>
-              </div>
-            </article>
-            <article class="card">
-              <img src="../img/article.jpg" alt="在书桌前写作" />
-              <div class="card-body">
+              </article>
+            <article>
                 <h3>发表在 Medium 上的实习心得</h3>
                 <p class="muted">我写的两篇文章，关于每段实习教会我的事（英文）。</p>
                 <ul>
                   <li><a href="https://medium.com/@taymila1/deriving-data-insights-beyond-numbers-c2ecc4c983e2">数字之外的数据洞察（Combine Services）</a></li>
                   <li><a href="https://medium.com/@taymila1/checking-out-a-taste-of-a-shopee-internship-928a4ff0135f">Shopee 实习初体验</a></li>
                 </ul>
-              </div>
-            </article>
+              </article>
           </div>
         </div>
       </section>
@@ -124,14 +119,13 @@
     <footer class="site-footer">
       <div class="wrap">
         <p>如有任何问题，欢迎发邮件至 <a href="mailto:taymila1@gmail.com">taymila1@gmail.com</a></p>
-        <div class="social-row">
-          <a href="https://www.instagram.com/mila.tay.jk/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://github.com/taymila" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/tay-jiakang-mila-61a9bb146/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://medium.com/@taymila1" aria-label="Medium"><i class="fab fa-medium"></i></a>
+        <div class="links">
+          <a href="https://www.instagram.com/mila.tay.jk/">Instagram</a>
+          <a href="https://github.com/taymila">GitHub</a>
+          <a href="https://www.linkedin.com/in/tay-jiakang-mila-61a9bb146/">LinkedIn</a>
+          <a href="https://medium.com/@taymila1">Medium</a>
         </div>
       </div>
     </footer>
-    <script src="../js/site.js" defer></script>
   </body>
 </html>
