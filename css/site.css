@@ -140,8 +140,15 @@ li::marker { color: var(--muted); }
 .site-nav a { padding-block: 0.625rem; color: var(--muted); }
 .site-nav a:hover, .brand:hover { color: var(--accent); }
 .site-nav a[aria-current] {
+  position: relative;
   color: var(--ink);
-  box-shadow: inset 0 -3px var(--gold);
+}
+.site-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--gold);
 }
 
 /* ---------- Rows ---------- */
@@ -215,6 +222,21 @@ html[lang="zh-Hans"] .tagline { line-height: 1.7; }
 .work .muted { margin-top: 0.25rem; }
 .work ul { margin-top: 0.875rem; }
 .work li + li { margin-top: 0.375rem; }
+
+/* Tripper: three phone screens under the text */
+.screens {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.screens img {
+  width: 100%;
+  border-radius: 1.25rem;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
 
 /* ---------- Experience ---------- */
 .roles > li {
@@ -324,7 +346,7 @@ form .btn { justify-self: start; }
 /* ---------- Small screens: the label sits above its content ---------- */
 @media (max-width: 52rem) {
   .row, .roles > li { grid-template-columns: minmax(0, 1fr); }
-  .role, .meta, .roles .content { grid-column: 1; grid-row: auto; }
+  .role, .meta, .roles .content, .screens { grid-column: 1; grid-row: auto; }
   .row { row-gap: 0.75rem; }
   .meta { margin-top: 0.25rem; }
   .skills { justify-content: flex-start; }
@@ -334,6 +356,17 @@ form .btn { justify-self: start; }
   .intro { grid-template: none / minmax(0, 1fr); }
   .intro-text { margin-top: 1.25rem; }
   .photo { grid-column: 1; grid-row: auto; margin-top: 2rem; }
+  /* swipe sideways, with the next screen peeking in */
+  .screens {
+    grid-template-columns: repeat(3, 15rem);
+    gap: 1rem;
+    margin: 1.5rem -1.25rem 0;
+    padding-inline: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+  }
+  .screens img { scroll-snap-align: start; }
   form { grid-template-columns: 1fr; }
   .form-field:nth-child(n) { grid-column: 1; }
   .site-nav { font-size: 0.875rem; }
@@ -344,16 +377,86 @@ form .btn { justify-self: start; }
   .site-nav { gap: 0.625rem; font-size: 0.8125rem; }
 }
 
-/* ---------- Preferences ---------- */
-/* A short cross-fade between pages; the header holds still. */
-@media (prefers-reduced-motion: no-preference) {
+/* ---------- Motion ---------- */
+/* Only for people who have not asked for less of it, and only on top of a
+   page that is complete without it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+  a, .btn, .site-nav a {
+    transition: color 150ms, background-color 150ms, border-color 150ms, transform 150ms var(--ease);
+  }
+
+  /* Between pages: the header holds still, the gold line slides to the new
+     tab, and the page moves the same way along the menu. */
   @view-transition { navigation: auto; }
   .site-header { view-transition-name: site-header; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
-    animation-duration: 160ms;
+  .site-nav a[aria-current]::after { view-transition-name: tab-line; }
+  ::view-transition-group(tab-line) { animation-duration: 350ms; animation-timing-function: var(--ease); }
+  ::view-transition-old(root) { animation-duration: 140ms; }
+  ::view-transition-new(root) { animation-duration: 350ms; animation-timing-function: var(--ease); }
+
+  :root:active-view-transition-type(forward) {
+    &::view-transition-old(root) { animation-name: leave; --by: -2rem; }
+    &::view-transition-new(root) { animation-name: enter; --by: 4rem; }
+  }
+  :root:active-view-transition-type(back) {
+    &::view-transition-old(root) { animation-name: leave; --by: 2rem; }
+    &::view-transition-new(root) { animation-name: enter; --by: -4rem; }
+  }
+  @keyframes leave { to { opacity: 0; transform: translateX(var(--by)); } }
+  @keyframes enter { from { opacity: 0; transform: translateX(var(--by)); } }
+
+  /* First arrival on the home page */
+  .arriving .intro > * { animation: rise 700ms var(--ease) backwards; }
+  .arriving .intro-text { animation-delay: 80ms; }
+  .arriving .photo { animation-delay: 160ms; }
+  .arriving .skills { animation-delay: 240ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+  /* While scrolling: content rises into place as it comes up the screen */
+  @supports (animation-timeline: view()) {
+    .row > *, .roles > li > * {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0 entry 9rem;
+    }
+    .page-head > * { animation: none; }
+
+    /* The three screens arrive one after another; on phones they swipe
+       sideways, so they arrive together. */
+    @media (min-width: 36.01rem) {
+      .row > .screens { animation: none; }
+      .screens img {
+        animation: screen linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0 entry 16rem;
+      }
+    }
+    .screens img:nth-child(2) { --drop: 8rem; }
+    .screens img:nth-child(3) { --drop: 12rem; }
+    @keyframes screen { from { opacity: 0; transform: translateY(var(--drop, 4rem)); } }
+
+    /* A gold line is drawn over each role's divider as you reach it */
+    .roles > li { position: relative; }
+    .roles > li::before {
+      content: "";
+      position: absolute;
+      inset: -1px auto auto 0;
+      width: var(--label-col);
+      max-width: 100%;
+      height: 2px;
+      background: var(--gold);
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 4rem entry 24rem;
+    }
+    @keyframes draw { from { transform: scaleX(0); } }
   }
 }
 
+/* ---------- Preferences ---------- */
 @media (prefers-contrast: more) {
   :root { --muted: var(--ink); --line: var(--field); --field: var(--ink); }
 }
