@@ -61,7 +61,9 @@
 
     window.addEventListener("hashchange", function () {
       var entry = linked();
-      if (entry) entry.classList.remove("waiting");
+      if (!entry || !entry.classList.contains("waiting")) return;
+      entry.classList.remove("waiting");
+      entry.scrollIntoView(); // it was a little lower while it waited
     });
 
     document.querySelectorAll(".logos > li").forEach(function (logo, i) {

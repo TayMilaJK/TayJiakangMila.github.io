@@ -8,7 +8,7 @@
   color-scheme: light dark;
 
   --bg: #f3f4f4;       /* greyish white */
-  --surface: #ffffff;  /* form fields */
+  --surface: #ffffff;  /* cards and form fields */
   --ink: #26282a;      /* graphite */
   --muted: #5c6064;    /* dark silver */
   --line: #cdd0d3;     /* silver */
@@ -283,20 +283,27 @@ html[lang="zh-Hans"] .tagline { line-height: 1.7; }
 }
 
 /* ---------- Experience ---------- */
+/* One card per job: date on the left, logo in the top right corner */
+.roles { display: grid; gap: 1.25rem; margin-bottom: var(--row); }
 .roles > li {
+  --pad: clamp(1.5rem, 3vw, 2.25rem);
+  position: relative;
   display: grid;
-  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  grid-template-columns: calc(var(--label-col) - var(--pad) - 1px) minmax(0, 1fr); /* in line with the title */
   grid-template-rows: auto 1fr;
   column-gap: var(--gap);
   align-items: baseline;
-  padding-block: clamp(2rem, 4vw, 2.75rem);
-  border-top: 1px solid var(--line);
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  overflow: clip; /* not hidden, which would stop the scroll effects */
 }
 .role { grid-column: 2; font-size: 1.25rem; }
-.roles > li[id] { scroll-margin-top: 4rem; } /* clears the sticky header */
-.roles > li[id] .role { display: flex; align-items: center; column-gap: 0.875rem; }
-.role .logo { --logo-h: 1.75rem; margin-block: -0.5rem; } /* taller than the text, without moving the rows */
-.meta { grid-column: 1; grid-row: 1 / span 2; color: var(--muted); }
+.roles > li[id] { scroll-margin-top: 5.25rem; } /* clears the sticky header */
+.roles > li[id] .role { display: flex; align-items: center; justify-content: space-between; column-gap: 1rem; }
+.role .logo { --logo-h: 2.125rem; margin-block: -0.5rem; } /* taller than the text, without moving the rows */
+.meta { grid-column: 1; grid-row: 1 / span 2; color: var(--muted); text-wrap: balance; }
 .roles .content { grid-column: 2; margin-top: 0.625rem; }
 .roles .content li + li { margin-top: 0.375rem; }
 
@@ -402,7 +409,7 @@ form .btn { justify-self: start; }
 @media (max-width: 36rem) {
   .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .logos .logo { --logo-h: 1.75rem; }
-  .roles > li[id] .role { justify-content: space-between; }
+  .role .logo { --logo-h: 1.75rem; }
   .intro { grid-template: none / minmax(0, 1fr); }
   .intro-text { margin-top: 1.25rem; }
   .photo { grid-column: 1; grid-row: auto; margin-top: 2rem; }
@@ -467,8 +474,8 @@ form .btn { justify-self: start; }
   /* Experience entries and the home page logos arrive once, as they are
      scrolled to. js/site.js adds `waiting` only to what is still below the
      screen, so without the script everything is simply there. */
-  .roles > .waiting > * { opacity: 0; transform: translateY(12px); }
-  .roles > .arrived > * { transition: opacity 400ms ease-out, transform 400ms var(--ease); }
+  .roles > .waiting { opacity: 0; transform: translateY(3rem) scale(0.96); }
+  .roles > .arrived { transition: opacity 500ms ease-out, transform 500ms var(--ease); }
   .logos.waiting > li { opacity: 0; }
   .logos.arrived > li { transition: opacity 400ms ease-out var(--delay, 0ms); } /* set by the script */
 
@@ -498,20 +505,24 @@ form .btn { justify-self: start; }
     .screens img:nth-child(3) { --drop: 12rem; }
     @keyframes screen { from { opacity: 0; transform: translateY(var(--drop, 4rem)); } }
 
-    /* A gold line is drawn over each role's divider as you reach it */
-    .roles > li { position: relative; }
+    /* A gold line is drawn along the top of each card as it comes up, and
+       the card settles back as its last lines pass under the header. */
+    .roles > li {
+      animation: recede linear forwards;
+      animation-timeline: view(block 4rem 0);
+      animation-range: exit-crossing calc(100% - 12rem) exit-crossing 100%;
+    }
+    @keyframes recede { to { opacity: 0.3; transform: scale(0.93); } }
     .roles > li::before {
       content: "";
       position: absolute;
-      inset: -1px auto auto 0;
-      width: var(--label-col);
-      max-width: 100%;
-      height: 2px;
+      inset: 0 0 auto;
+      height: 3px;
       background: var(--gold);
       transform-origin: left;
       animation: draw linear both;
       animation-timeline: view();
-      animation-range: entry 4rem entry 24rem;
+      animation-range: entry 4rem entry 28rem;
     }
     @keyframes draw { from { transform: scaleX(0); } }
   }
@@ -524,4 +535,5 @@ form .btn { justify-self: start; }
 
 @media print {
   .site-header, .site-footer, .map-embed, form { display: none; }
+  .roles > li { break-inside: avoid; }
 }
