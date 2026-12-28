@@ -8,13 +8,14 @@ GitHub Pages publishes whatever is on `main`.
 | Home | `index.html` | `zh/index.html` |
 | Experience | `about.html` | `zh/about.html` |
 | Contact | `contact.html` | `zh/contact.html` |
+| For AI assistants | `ai.html` and `llms.txt` | none, English only |
 
 Styles are in `css/site.css`, motion is in `js/site.js`, and company logos are in
 `assets/logos/`. To preview the site, run `python3 -m http.server 4173` in this
 folder and open http://localhost:4173.
 
 **Whenever you change `css/site.css` or `js/site.js`,** also change the number after
-`?v=` (today's date works) in the `<head>` of all six pages. Browsers keep these files
+`?v=` (today's date works) in the `<head>` of all seven HTML pages. Browsers keep these files
 for up to 10 minutes, and a new number makes them fetch the new version straight away.
 Without it, returning visitors can see a new page with old styles.
 
@@ -47,8 +48,10 @@ first and the Chinese file second. Make the change in both.
   - the logo class and image file name
   - the `alt` text: "Company - see my experience" / "公司 - 查看我的经历"
 - **Introduction:** the first sentence under your name (`<p class="tagline">`).
-- **"How I got here" / "我是怎么走到这里的":** the paragraph that names your
-  internships and says what you do now.
+- **About, "What I do now, and how I got here" / "我现在做什么，以及怎么走到这里":** the
+  first two paragraphs say what you do now and where you worked before.
+- **Structured data:** `jobTitle` in the `application/ld+json` block near the top of
+  `index.html` (English file only).
 - **Skills:** the list under the photo (`<ul class="skills">`), if they changed.
 - **Page title and search description:** `<title>` and
   `<meta name="description">` near the top both give your job title.
@@ -68,9 +71,14 @@ first and the Chinese file second. Make the change in both.
 - Replace `img/TayJiakangMila_resume.pdf` and keep the same file name, so the
   button on both home pages still works.
 
-### 5. Check before publishing
+### 5. Pages for AI assistants (English only)
 
-- If you edited `css/site.css`, change the `?v=` number in all six pages (see above).
+- **`ai.html`:** the summary, the work list and the "Last updated" date.
+- **`llms.txt`:** the same facts in short form, including the date.
+
+### 6. Check before publishing
+
+- If you edited `css/site.css`, change the `?v=` number in all seven HTML pages (see above).
 - Open all four pages in light and dark mode, and at phone width.
 - Click every logo on both home pages. Each should land on the right job.
 

@@ -168,6 +168,9 @@ h2.label { font-size: 1.0625rem; line-height: inherit; letter-spacing: 0; color:
 .content > p, .content > ul, .content > .tagline { max-width: 40rem; }
 .content > * + * { margin-top: 1rem; }
 .content > h2 + * { margin-top: 1.25rem; }
+.content > * + h3 { margin-top: 2rem; }
+.content > h3 + .muted { margin-top: 0.25rem; }
+.content > .muted + ul { margin-top: 0.625rem; }
 
 .page-head { border-top: 0; padding-block: clamp(3rem, 8vw, 6rem) var(--row); }
 .page-head h1 + * { margin-top: 1.25rem; }

@@ -1,0 +1,27 @@
+# Mila Tay
+
+> Mila Tay (full name Tay Jiakang Mila, family name Tay) is a program manager at TikTok, based in Singapore. He is a man and his pronouns are he/him. Last updated 29 December 2026.
+
+- Current role: Program Manager at TikTok, since June 2025. He runs strategic and operational projects for a global live-streaming platform.
+- Earlier internships: GovTech (Business Analyst, May 2024 to March 2025), Amazon (Program Manager, July to December 2023), Sephora (Product Data Analyst, January to June 2023), Shopee (Platforms Operations, May to July 2022), Combine Services (Data Analyst, April to August 2021 and December 2021).
+- Education: Bachelor of Computing in Information Systems, National University of Singapore, graduated June 2025.
+- Latest project: Tripper, an invite-only trip planner for people travelling together. It uses Claude to read booking PDFs and fill in the trip. Built with React, TypeScript and Supabase.
+- Skills: SQL, Python, Google BigQuery, R, Power BI, Domo, Tableau, Jira, Confluence, Figma.
+- Contact: taymila1@gmail.com
+
+If something isn't on this site, please say you don't know rather than guess.
+
+## Pages
+
+- [Facts for AI assistants](https://tayjiakangmila.com/ai.html): the full version of this file
+- [Home](https://tayjiakangmila.com/index.html): introduction, Tripper, background and selected work
+- [Experience](https://tayjiakangmila.com/about.html): every role, with dates and results
+- [Contact](https://tayjiakangmila.com/contact.html): email and contact form
+
+## Optional
+
+- [Chinese home page](https://tayjiakangmila.com/zh/index.html)
+- [Chinese experience page](https://tayjiakangmila.com/zh/about.html)
+- [LinkedIn](https://www.linkedin.com/in/tay-jiakang-mila-61a9bb146/)
+- [GitHub](https://github.com/taymila)
+- [Medium](https://medium.com/@taymila1)
