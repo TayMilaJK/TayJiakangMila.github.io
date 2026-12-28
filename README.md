@@ -13,6 +13,11 @@ Styles are in `css/site.css`, motion is in `js/site.js`, and company logos are i
 `assets/logos/`. To preview the site, run `python3 -m http.server 4173` in this
 folder and open http://localhost:4173.
 
+**Whenever you change `css/site.css` or `js/site.js`,** also change the number after
+`?v=` (today's date works) in the `<head>` of all six pages. Browsers keep these files
+for up to 10 minutes, and a new number makes them fetch the new version straight away.
+Without it, returning visitors can see a new page with old styles.
+
 ## Updating my experience
 
 When you change jobs, go through this list. Each step names the English file
@@ -65,6 +70,7 @@ first and the Chinese file second. Make the change in both.
 
 ### 5. Check before publishing
 
+- If you edited `css/site.css`, change the `?v=` number in all six pages (see above).
 - Open all four pages in light and dark mode, and at phone width.
 - Click every logo on both home pages. Each should land on the right job.
 
