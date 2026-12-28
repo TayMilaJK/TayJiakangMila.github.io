@@ -18,6 +18,7 @@
   --on-gold: #26282a;
   --accent: #7a5700;   /* gold dark enough to read as text */
   --accent-hover: #573e00;
+  --chip: transparent; /* behind company logos, light in dark mode */
 
   --label-col: 14rem;
   --gap: 2.5rem;
@@ -43,6 +44,7 @@
     --on-gold: #1b1c1e;
     --accent: #e3b94f;
     --accent-hover: #f0cd74;
+    --chip: #f3f4f4;
   }
 }
 
@@ -223,6 +225,48 @@ html[lang="zh-Hans"] .tagline { line-height: 1.7; }
 .work ul { margin-top: 0.875rem; }
 .work li + li { margin-top: 0.375rem; }
 
+/* ---------- Company logos ---------- */
+/* Every logo sits in a box of the same height. The width is set per logo so
+   that wide, thin wordmarks and compact ones carry the same visual weight. */
+.logo {
+  --logo-h: 2.25rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--radius);
+  background: var(--chip);
+}
+.logo img {
+  width: calc(var(--logo-h) * var(--logo-w));
+  height: var(--logo-h);
+  object-fit: contain;
+}
+.logo-shopee { --logo-w: 2.6; }
+.logo-sephora { --logo-w: 3.1; }
+.logo-amazon { --logo-w: 2.6; }
+.logo-govtech { --logo-w: 2.8; }
+.logo-tiktok { --logo-w: 2.8; }
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.logos a { display: block; border-radius: var(--radius); }
+.content > .logos { max-width: none; }
+.logos .logo { padding: 0.75rem 0.5rem; }
+@media (min-width: 52.01rem) {
+  .employers { align-items: start; }
+  .employers .label { padding-top: 1rem; } /* level with the middle of the logos */
+}
+
+@media (prefers-color-scheme: light) {
+  .logos .logo { justify-items: start; padding-inline: 0; }
+}
+@media (prefers-color-scheme: dark) {
+  .role .logo { padding: 0.375rem 0.625rem; }
+}
+
 /* Tripper: three phone screens under the text */
 .screens {
   grid-column: 2;
@@ -249,6 +293,9 @@ html[lang="zh-Hans"] .tagline { line-height: 1.7; }
   border-top: 1px solid var(--line);
 }
 .role { grid-column: 2; font-size: 1.25rem; }
+.roles > li[id] { scroll-margin-top: 4rem; } /* clears the sticky header */
+.roles > li[id] .role { display: flex; align-items: center; column-gap: 0.875rem; }
+.role .logo { --logo-h: 1.75rem; margin-block: -0.5rem; } /* taller than the text, without moving the rows */
 .meta { grid-column: 1; grid-row: 1 / span 2; color: var(--muted); }
 .roles .content { grid-column: 2; margin-top: 0.625rem; }
 .roles .content li + li { margin-top: 0.375rem; }
@@ -353,6 +400,9 @@ form .btn { justify-self: start; }
 }
 
 @media (max-width: 36rem) {
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos .logo { --logo-h: 1.75rem; }
+  .roles > li[id] .role { justify-content: space-between; }
   .intro { grid-template: none / minmax(0, 1fr); }
   .intro-text { margin-top: 1.25rem; }
   .photo { grid-column: 1; grid-row: auto; margin-top: 2rem; }
